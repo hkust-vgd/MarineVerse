@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09191f">
+<title>MarineVerse · Alex transect</title>
+<link rel="icon" type="image/svg+xml" href="assets/coral.svg">
+<link rel="preload" href="assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/coral.svg" alt="">MarineVerse</div>
+  <div class="survey">Alex transect<span class="dot"></span><span id="count">–</span> colonies</div>
+  <div class="headerActions">
+    <button id="browse" title="Search the colony index" aria-label="Search colonies"><i data-i="search"></i><span>Find a colony</span><kbd>/</kbd></button>
+    <a class="action" href="data/colonies.csv" download="Alex-colonies.csv" title="Download colony data as CSV" aria-label="Download colony data as CSV"><i data-i="download"></i><span>Export CSV</span></a>
+    <button class="square" id="about" title="About this map and methods" aria-label="About this map and methods"><i data-i="info"></i></button>
+  </div>
+</header>
+<main>
+  <section class="map" aria-label="Interactive reef map" id="map">
+    <div id="stage" tabindex="0" aria-label="Reef. Click a colony to identify it. Use arrow keys to move, plus and minus to zoom, and Shift with arrow keys to rotate.">
+      <canvas id="reef" hidden></canvas><canvas id="splat" hidden></canvas>
+    </div>
+    <div id="loading"><img src="assets/coral.svg" alt="">Loading reef Gaussians…</div>
+    <div class="toolbar">
+      <div class="switch glass" id="layers">
+        <button data-mode="natural" aria-pressed="false">Natural</button>
+        <button data-mode="outline" aria-pressed="false">Tint</button>
+        <button data-mode="color" aria-pressed="true"><i data-i="swatch"></i>Instances</button>
+      </div>
+      <div class="switch glass viewgroup" role="group" aria-label="3D representation and camera">
+        <button id="side" title="Show Gaussian splats" aria-pressed="true"><i data-i="cube"></i>3DGS</button>
+        <button id="mesh" title="Show the textured triangle mesh" aria-pressed="false"><i data-i="mesh"></i>Mesh</button>
+        <span class="viewDivider" aria-hidden="true"></span>
+        <button id="top" title="Toggle overhead view" aria-pressed="false"><i data-i="top"></i>Top</button>
+
+      </div>
+    </div>
+    <div id="streaming" role="status" hidden>Loading detail…</div><div id="hint" role="status" hidden></div><div id="tooltip" hidden></div>
+    <div id="controls" class="glass">
+      <button class="square" id="focus" aria-label="Focus on selected colony" title="Focus on selection (F)"><i data-i="focus"></i></button>
+      <button class="square" id="fit" aria-label="Fit entire transect" title="Fit entire transect"><i data-i="fit"></i></button>
+      <button class="square" id="reset" aria-label="Reset camera" title="Reset camera (R)"><i data-i="reset"></i></button>
+      <hr>
+      <button class="square" id="zin" aria-label="Zoom in" title="Zoom in (+)"><i data-i="plus"></i></button>
+      <button class="square" id="zout" aria-label="Zoom out" title="Zoom out (−)"><i data-i="minus"></i></button>
+    </div>
+    <div id="bottom">
+      <div id="guides"><div class="key"><b></b>Selected colony</div><span id="mousehelp">Drag to pan &nbsp; · &nbsp; Right-drag to orbit &nbsp; · &nbsp; Scroll to zoom</span><span id="touchhelp">Drag to pan · Pinch to zoom</span></div>
+      <div id="overview" class="glass">
+        <div class="trackHead"><strong>TRANSECT</strong><span id="position">13.7 m</span></div>
+        <div id="track" role="slider" tabindex="0" aria-label="Position along transect" aria-valuemin="0" aria-valuemax="40" aria-valuenow="13.7">
+          <img src="data/tiles/plan.webp" draggable="false" alt=""><span id="window"></span><span id="pin"></span>
+        </div>
+        <div class="axis"><span>0 m</span><span>10 m</span><span>20 m</span><span>30 m</span><span>40 m</span></div>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div id="navigator"><button id="toggleCard" aria-label="Toggle colony details" aria-expanded="true"><b class="gold"></b>Colony <span id="serial">–</span><span class="subtle" id="max"></span><i data-i="chevron"></i></button>
+      <button id="prev" class="square" title="Previous colony" aria-label="Previous colony"><i data-i="left"></i></button><button id="next" class="square" title="Next colony" aria-label="Next colony"><i data-i="right"></i></button>
+    </div>
+    <div id="scroll">
+      <div class="photo"><canvas width="750" height="425" id="crop" aria-label="Selected colony in natural color"></canvas>
+        <button id="enlarge" aria-label="Enlarge colony photo" title="Enlarge colony photo" class="square glass"><i data-i="expand"></i></button></div>
+      <section id="overviewText">
+        <h1 id="taxon">Loading colony…</h1>
+        <p class="description"><span id="form">–</span><span class="dot"></span><span id="rank">–</span></p>
+        <div id="metrics">
+          <div><small>Map position</small><strong id="distance">–</strong></div>
+          <div><small>Est. span</small><strong id="span">–</strong></div>
+          <div><small>Footprint</small><strong id="area">–</strong></div>
+        </div>
+      </section>
+      <section class="lineage">
+        <div class="sectLabel"><h2>Taxonomy</h2><a id="worms" href="https://www.marinespecies.org/" target="_blank" rel="noopener">WoRMS <i data-i="external"></i></a></div>
+        <dl id="tree"></dl>
+      </section>
+      <section class="notes">
+        <details open id="evidence"><summary>Model evidence<i data-i="chevron"></i></summary><p id="reason"></p><p id="pts"></p></details>
+        <button class="method" id="methods"><i data-i="info"></i>How to interpret these estimates</button>
+      </section>
+    </div>
+  </aside>
+</main>
+<dialog id="index"><div class="modalHead"><h2>Find a colony</h2><button class="square close" aria-label="Close search"><i data-i="x"></i></button></div>
+  <div class="search"><i data-i="search"></i><input id="query" type="search" placeholder="Colony ID, taxonomy or growth form" aria-label="Search colony index" autocomplete="off"></div>
+  <div class="filter"><span id="matches"></span><select id="filter" aria-label="Filter by most specific taxonomic rank"><option value="">All ranks</option></select></div>
+  <div id="results"></div>
+</dialog>
+<dialog id="info">
+  <div class="modalHead"><h2>About this map</h2><button class="square close" aria-label="Close"><i data-i="x"></i></button></div>
+  <article>
+  <h3>Explore the Alex transect</h3>
+  <p>Click any marked colony to read its proposed classification. Double-click to move closer. Drag to pan, right-drag or Shift-drag to rotate, and scroll to zoom. On touchscreens use two fingers to zoom, twist or tilt. The strip at the bottom jumps to any part of the reef.</p>
+  <p>Instances use distinct colors to separate neighboring colonies. Gold marks your selection. Natural removes the other overlays. Tint adds a lighter layer of color. The search panel can filter by the deepest assigned rank.</p>
+  <p>The arrows follow the transect. Colony IDs can skip numbers because we keep existing links working after a boundary changes. You can also look up an older ID in search.</p>
+  <h3>How we separated colonies</h3>
+  <p>Two CoralscapesV2 SegFormer models analyzed 354 survey images and 456 views rendered from the same reconstruction. Each Gaussian received votes weighted by its visible contribution. Rendered views reuse the original observations.</p>
+  <p>We first divided the coral cover on a 4 mm grid using a marker-controlled watershed. This method follows changes in surface height, shape, color and model predictions.</p>
+  <p>CoralSCOP then proposed colony outlines in five rendered views at two scales. We projected the outlines back onto the same grid. Agreement across views helped us separate touching colonies and reconnect fragments. We also reviewed and corrected selected boundaries visually.</p>
+  <p>We transferred the revised IDs to the measured 3D Gaussians and extended them along nearby coral surfaces. The model did not learn a separate label for each Gaussian.</p>
+  <p><a href="data/boundaries.jpg" target="_blank" rel="noopener">Compare three sets of outlines before and after review</a> · <a href="data/boundary-changes.csv" download>Download the ID changes (CSV)</a></p>
+  <h3>3DGS and Mesh</h3>
+  <p>Switch between 3DGS and Mesh to compare the same viewpoint. Top toggles the overhead camera in either view. Both views share the colony catalogue, selection and color controls.</p>
+  <p>3DGS draws oriented Gaussian splats and uses their visible contributions to identify a clicked colony. Mesh connects surface heights sampled every centimeter into textured triangles. It uses the revised colony outlines to identify the clicked point on the surface. Overhangs and hidden sides are simplified in Mesh, so the views can differ along steep edges.</p>
+  <p>Some hidden surfaces were filled in for the original visualization. These areas carry no colony labels. The counts in each record refer to the original reconstruction, before compression for the web.</p>
+  <h3>What the numbers mean</h3>
+  <p>The <span id="regionCount">–</span> regions are proposed colony boundaries. Touching colonies can still merge, a colony may be split, and obscured or very small corals can be missed. Unmarked areas may still contain coral. The method does not establish a biological census.</p>
+  <p>We pool coral votes for each instance and assign the most specific supported rank. The catalogue includes <span id="genusCount">–</span> identifications at genus level and <span id="familyCount">–</span> at family level. A vote share describes how the model divided its coral votes, without measuring identification accuracy. Taxonomy follows the World Register of Marine Species. All assignments need review, particularly soft corals. No species has been confirmed.</p>
+  <p>Position runs along the map’s local 40 m axis. The photographed reef spans about 39.6 m. Position differs from a tape reading. Span is the long edge of a fitted rectangle, and footprint is the area seen from above. Both are estimates.</p>
+  <h3>References</h3>
+  <p><a href="https://huggingface.co/EPFL-ECEO/segformer-b5-finetuned-coralscapesv2-1024-1024-95_class" target="_blank" rel="noopener">95-class model</a> · <a href="https://huggingface.co/EPFL-ECEO/segformer-b5-finetuned-coralscapesv2-1024-1024" target="_blank" rel="noopener">39-class model</a> · <a href="https://github.com/zhengziqiang/CoralSCOP" target="_blank" rel="noopener">CoralSCOP</a> · <a href="https://www.marinespecies.org/" target="_blank" rel="noopener">WoRMS</a></p>
+  <a href="data/colonies.csv" download>Download the full colony catalogue (CSV)</a>
+  </article>
+</dialog>
+<dialog id="large"><div class="modalHead"><h2 id="imageTitle"></h2><button class="square close" aria-label="Close photo"><i data-i="x"></i></button></div><canvas id="detail" width="1100" height="840"></canvas></dialog>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

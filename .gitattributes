@@ -1,0 +1,7 @@
+* text=auto
+*.bin binary
+*.gsp binary
+*.ttf binary
+*.webp binary
+*.jpg binary
+*.csv -text whitespace=cr-at-eol
