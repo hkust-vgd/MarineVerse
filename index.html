@@ -21,7 +21,7 @@
 </header>
 <main>
   <section class="map" aria-label="Interactive reef map" id="map">
-    <div id="stage" tabindex="0" aria-label="Reef. Click a colony to identify it. Use arrow keys to move, plus and minus to zoom, and Shift with arrow keys to rotate.">
+    <div id="stage" tabindex="0" aria-label="Reef. Click a colony to identify it. W and S move forward and backward. Use arrow keys to pan, plus and minus to zoom, and Shift with arrow keys to rotate.">
       <canvas id="reef" hidden></canvas><canvas id="splat" hidden></canvas>
     </div>
     <div id="loading"><img src="assets/coral.svg" alt="">Loading reef Gaussians…</div>
@@ -40,6 +40,10 @@
       </div>
     </div>
     <div id="streaming" role="status" hidden>Loading detail…</div><div id="hint" role="status" hidden></div><div id="tooltip" hidden></div>
+    <div id="swim" class="glass" role="group" aria-label="Diver movement">
+      <button id="forward" aria-keyshortcuts="w" title="Move forward (W). Hold to keep moving."><kbd>W</kbd>Forward</button>
+      <button id="backward" aria-keyshortcuts="s" title="Move backward (S). Hold to keep moving."><kbd>S</kbd>Backward</button>
+    </div>
     <div id="controls" class="glass">
       <button class="square" id="focus" aria-label="Focus on selected colony" title="Focus on selection (F)"><i data-i="focus"></i></button>
       <button class="square" id="fit" aria-label="Fit entire transect" title="Fit entire transect"><i data-i="fit"></i></button>
@@ -95,6 +99,7 @@
   <div class="modalHead"><h2>About this map</h2><button class="square close" aria-label="Close"><i data-i="x"></i></button></div>
   <article>
   <h3>Explore the Alex transect</h3>
+  <p>The map opens facing along the diver’s route, looking 60° down. Tap Forward or Backward to take a step. Hold either button or press and hold W or S to keep moving. Turn to steer. Reset (R) returns to the starting view.</p>
   <p>Click any marked colony to read its proposed classification. Double-click to move closer. Drag to pan, right-drag or Shift-drag to rotate, and scroll to zoom. On touchscreens use two fingers to zoom, twist or tilt. The strip at the bottom jumps to any part of the reef.</p>
   <p>Instances use distinct colors to separate neighboring colonies. Gold marks your selection. Natural removes the other overlays. Tint adds a lighter layer of color. The search panel can filter by the deepest assigned rank.</p>
   <p>The arrows follow the transect. Colony IDs can skip numbers because we keep existing links working after a boundary changes. You can also look up an older ID in search.</p>

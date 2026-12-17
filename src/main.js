@@ -29,9 +29,11 @@ const images=[],ids=new Uint16Array(11100000);
 const byID=new Map();
 function fromHash(){return byID.get(Number(location.hash.match(/^#colony-(\d+)$/)?.[1]))}
 function homeColony(){return byID.get(249)||records[0]}
+// At colony 249 the diver faces -1.77° from +X. Viewer yaw runs clockwise from +Y.
+const diverView=[91.77,60];
 let records,taxa,heights,engine,flat=false,sel,hover=0,mode='color',ready=false;
-let gaussian,meshView,meshJob,wantMesh=false,tilt=[-12,56];
-let state=[0,.2,0,-12,55,2.5],goal=state.slice(),frameID=0,prevTime=0,hintTimer,hiliteToken=0;
+let gaussian,meshView,meshJob,wantMesh=false,tilt=diverView;
+let state=[0,.2,0,...diverView,2.5],goal=state.slice(),frameID=0,prevTime=0,hintTimer,hiliteToken=0;
 const rankText=s=>s[0].toUpperCase()+s.slice(1);
 const num=n=>n.toLocaleString('en-US');
 function message(txt,ms=2400){
@@ -168,6 +170,7 @@ function clearHover(){hiliteToken++;if(hover){hover=0;redraw()}$('tooltip').hidd
 function target(p,instant=false){
   clearHover();
   p[0]=clamp(p[0],-19.98,19.98);p[1]=clamp(p[1],-2.02,2.42);
+  if(flat)p[3]=0;
   p[4]=flat?90:clamp(p[4],24,90);p[5]=clamp(p[5],.35,Math.max(40,23*stage.clientHeight/stage.clientWidth/.435));
   goal=p;if(instant||reduced||Math.abs(state[0]-goal[0])>5)state=p.slice();redraw();
 }
@@ -176,6 +179,64 @@ function pan(dx,dy,instant){
   const xx=x+s*(-dx*Math.cos(h*deg)+up*Math.sin(h*deg));
   const yy=y+s*(dx*Math.sin(h*deg)+up*Math.cos(h*deg));
   target([xx,yy,r<6?nearbyHeight(xx,yy,z):z,h,e,r],instant);
+}
+// Translate in the horizontal viewing direction. Keep zoom and orbit independent.
+function swim(distance){
+  const [x,y,z,h,e,r]=goal;
+  const xx=x+distance*Math.sin(h*deg),yy=y+distance*Math.cos(h*deg);
+  target([xx,yy,r<6?nearbyHeight(xx,yy,z):z,h,e,r]);
+}
+function movementControls(){
+  const buttons={w:$('forward'),s:$('backward')};
+  let active=null,frame=0;
+  function stop(){
+    if(!active)return;
+    cancelAnimationFrame(frame);
+    buttons[active.key].classList.remove('moving');
+    active=null;
+  }
+  function start(key,pointerId){
+    stop();
+    active={key,pointerId};
+    buttons[key].classList.add('moving');
+    const direction=key==='w'?1:-1;
+    swim(direction*.14);
+    // Give short taps a consistent step, then move at 0.7 m/s while held.
+    let last=performance.now()+200;
+    function tick(now){
+      if(now>last){
+        swim(direction*.0007*Math.min(now-last,100));
+        last=now;
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  for(const [key,button] of Object.entries(buttons)){
+    button.onpointerdown=e=>{
+      if(e.button!==0)return;
+      button.setPointerCapture(e.pointerId);
+      start(key,e.pointerId);
+    };
+    button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
+      if(active?.pointerId===e.pointerId)stop();
+    };
+    button.oncontextmenu=e=>e.preventDefault();
+    // Keyboard activation and assistive clicks have no preceding pointer event.
+    button.onclick=e=>{if(e.detail===0)swim(key==='w'?.14:-.14)};
+  }
+  addEventListener('keydown',e=>{
+    const key=e.key.toLowerCase();
+    if((key!=='w'&&key!=='s')||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+    e.preventDefault();
+    if(!e.repeat)start(key);
+  });
+  addEventListener('keyup',e=>{
+    if(active?.key===e.key.toLowerCase()&&active.pointerId===undefined)stop();
+  });
+  addEventListener('blur',stop);
+  document.addEventListener('visibilitychange',stop);
+  document.addEventListener('focusin',e=>{if(e.target.closest('dialog'))stop()});
 }
 function orbit(dx,dy,instant){target([...goal.slice(0,3),goal[3]-dx*.28,goal[4]+dy*.23,goal[5]],instant)}
 function zoom(f){target([...goal.slice(0,5),goal[5]*f])}
@@ -193,7 +254,8 @@ function jump(x){
 }
 function goHome(){
   select(homeColony().id);
-  target([sel.x,sel.y,sel.z,-12,56,isSmall()?2.05:2.42]);
+  tilt=diverView;
+  target([sel.x,sel.y,sel.z,...diverView,isSmall()?1.9:1.45]);
 }
 function modeSelect(m){
   mode=m;document.querySelectorAll('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===m));redraw();
@@ -276,6 +338,7 @@ function toggleTop(){
   }else target([...goal.slice(0,3),...tilt,goal[5]]);
 }
 function events(){
+  movementControls();
   function step(delta){select(records[(records.indexOf(sel)+delta+records.length)%records.length].id,true)}
   $('prev').onclick=()=>step(-1);
   $('next').onclick=()=>step(1);
@@ -423,7 +486,7 @@ async function run(){
     engine.resize(reef.width,reef.height);$('splat').hidden=false;
   }catch(e){await fallback(e)}
   ready=true;events();
-  if(requested)select(requested.id,true);else goHome();
+  if(requested&&requested!==homeColony())select(requested.id,true);else goHome();
   state=goal.slice();
   if(!flat&&new URLSearchParams(location.search).get('view')==='mesh')useRenderer(true);
   redraw();

@@ -4,7 +4,9 @@ Explore the Alex reef transect in 3D. Select a coral colony to see its estimated
 
 ## Explore the map
 
-- Drag to pan, right-drag or Shift-drag to orbit, and scroll to zoom. Double-click a colony to move closer.
+- The camera starts still, looking 60° down along the diver’s route at colony 249. Tap **Forward** or **Backward** to step in the direction of the view. Hold either button or **W** / **S** to swim continuously. Press **R** to reset.
+- Steer freely by right-dragging, Shift-dragging or twisting with two fingers. **Shift** + arrow keys also rotate the view.
+- Drag to pan and scroll to zoom. Double-click a colony to move closer.
 - Choose **Natural**, **Tint** or **Instances** to change how colony boundaries appear.
 - Press **/** to search 1,008 proposed colonies by ID, taxon or growth form. Share a selection by copying the address, including its fragment (for example, `#colony-249`).
 - Download the [colony catalogue](data/colonies.csv) or review the [boundary changes](data/boundary-changes.csv) and [visual comparisons](data/boundaries.jpg).

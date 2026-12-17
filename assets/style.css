@@ -27,6 +27,14 @@ button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled){color:#
 #layers i,#layers svg{width:16px;height:16px}.viewgroup i,.viewgroup svg{width:16px;height:16px}
 #controls{position:absolute;right:22px;top:47%;transform:translateY(-50%);padding:3px;display:grid;gap:2px}
 #controls button{height:38px;color:#e4eded;width:38px}
+#swim{position:absolute;left:22px;top:47%;transform:translateY(-50%);padding:4px;display:grid;gap:2px}
+#swim button{height:39px;padding:0 9px;justify-content:start;color:#ecf6f7;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#swim kbd{margin:0;font-weight:700;color:var(--mint);padding:3px 6px}
+#swim button:active,#swim button.moving{background:#6be1cc30;color:var(--mint)}
+@media(max-width:1120px){#swim{left:16px}}
+@media(max-width:830px),(pointer:coarse){#swim{left:9px;top:46%;padding:3px}#swim kbd{display:none}#swim button{font-size:12px;height:42px;padding:0 7px;justify-content:center}}
+@media(max-width:830px){main:has(aside.open) #swim{display:none}}
+@media(max-height:570px){#swim{top:55%}}
 hr{border:0;border-top:1px solid #395055;margin:1px 4px}
 #bottom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:min(77%,760px);pointer-events:none}
 #overview{padding:12px 18px 10px;pointer-events:auto;background:#091c22f2}
