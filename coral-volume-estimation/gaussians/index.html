@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07171c">
+<title>MarineVerse · Coral Volume Estimation · Gaussian splats</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#051115;color:#f0f9f7}
+body{margin:0;display:flex;flex-flow:column;height:100vh;height:100dvh;overflow:hidden}
+header,.brand,nav,button,footer,.info{display:flex;align-items:center}
+header,footer{flex:none;justify-content:space-between;padding:0 24px}
+header{height:66px;background:#081a1f;border-bottom:1px solid #244048;position:relative}
+.brand{font-weight:760;letter-spacing:-.8px;font-size:21px;gap:9px}
+.brand svg{height:34px;width:32px}
+.info{gap:16px}
+.name{border-left:1px solid #34515a;padding-left:17px;font-size:14px;color:#b9d1d1}
+nav{gap:6px}
+button{justify-content:center;gap:7px;height:36px;min-width:37px;border:1px solid #2e4b51;color:#def3ee;background:#10272e;cursor:pointer;border-radius:9px;font:600 13px inherit;font-family:inherit;padding:0}
+button:hover{background:#234048}
+button:focus-visible{outline:2px solid #78dcc8}
+button svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#reset{padding:0 13px;margin-left:6px}
+main{position:relative;flex:auto;min-height:0;background:radial-gradient(ellipse farthest-side at 49% 36%,#11343b70,transparent),linear-gradient(#0b232a,#051114)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:1px solid #54817c;outline-offset:-1px}
+#status{position:absolute;top:44%;left:50%;transform:translateX(-50%);color:#d0f3ed;background:#0a2127;border:1px solid #365960;border-radius:14px;padding:12px 16px;font-size:14px;text-align:center}
+footer{min-height:42px;font-size:12px;color:#97b8bb;gap:10px;background:#081a1f;border-top:1px solid #1a333b}
+footer strong{font-weight:550;color:#85dbcb}
+.touch,.mobile{display:none}
+@media(pointer:coarse){.touch{display:initial}.mouse{display:none}}
+@media(max-width:700px){
+ header,footer{padding:0 12px}
+ header{height:56px}
+ .brand{font-size:18px;gap:5px}
+ .brand svg{width:24px}
+ .name,#reset span,.desktop{display:none}
+ .mobile{display:inline}
+ #reset{padding:0;margin-left:1px}
+ footer{flex-direction:column;gap:3px;justify-content:center;padding:8px 4px max(8px,env(safe-area-inset-bottom));font-size:11px}
+ #status{width:80%}
+}
+
+.switch{font:inherit;font-size:14px;background:#12363e;color:#82ead3;text-decoration:none;border:1px solid #3a6268;border-radius:9px;padding:0 12px;display:flex;align-items:center;justify-content:center;min-height:37px;font-weight:700}
+.switch:hover,.switch:focus-visible{background:#214851;color:white}
+header{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(13px,env(safe-area-inset-left));padding-right:max(13px,env(safe-area-inset-right))}
+@media(max-width:570px){.switch{padding:0 9px;min-height:36px}header{gap:6px}.brand{font-size:18px;gap:5px}.brand svg{width:24px}.export{gap:4px}.primary{gap:4px;padding:0 7px}#pitch{font-size:16px}}
+@media(max-width:365px){.brand{font-size:16px}.brand svg{width:20px}.switch{font-size:13px;padding:0 7px}header{padding-inline:8px}.export{gap:3px}.primary svg{display:none}}
+
+@media(max-width:375px){nav{gap:3px}nav button{min-width:32px;padding-inline:5px}.info{gap:3px}}
+#status{width:max-content;max-width:94%;padding:14px 15px 4px;line-height:1.5}
+#status a{display:inline-block;color:#85ead2;margin:0 6px;padding:9px 2px;font-size:14px;font-weight:600;text-underline-offset:3px}
+#status.fallback{top:auto;bottom:8px;max-width:96%;transform:translateX(-50%);background:#061a21ee}
+main.still{background:#081f28 url('../preview.jpg') center top/contain no-repeat;background-size:auto 83%}
+main.still canvas,body.static header nav button,body.static footer .touch,body.static footer .mouse{display:none}
+@media(max-width:520px){#status{width:94%}main.still{background-size:contain}}
+</style>
+</head>
+<body>
+<header>
+<div class="info">
+<div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="#76e5ce" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" aria-hidden="true"><path d="M24 42V28Q24 22 17 19Q12 16 12 10M24 29Q24 20 31 16Q36 13 36 6M24 35Q32 27 37 27Q43 26 43 18M24 38Q21 31 11 30Q5 29 5 22M18 33V26M19 20V6M31 16V10M37 27V21M12 30V24"/><circle cx="25" cy="4" r="2" fill="#76e5ce" stroke="none"/></svg>MarineVerse</div>
+<div class="name">Coral Volume Estimation</div></div>
+<nav aria-label="Camera controls">
+<a class="switch" href="../" aria-label="Return to mesh and volume estimates">Mesh</a>
+<button id="minus" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="plus" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="reset" title="Reset view (R)" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Reset view</span></button>
+</nav>
+</header>
+<main>
+<canvas id="scene" tabindex="0" aria-label="3D splats of TR113. Arrow keys rotate, Shift and arrows pan, plus and minus zoom, R resets the camera."></canvas>
+<div id="status" role="status">
+ <span id="loadingMsg">Preparing Gaussian splats…</span>
+ <div><a href="../?lite=1">Light 3D</a><a href="../guide/">Photos &amp; volumes</a></div>
+</div>
+</main>
+<footer>
+<strong><span class="mobile">TR113 · </span>365,392 Gaussian splats</strong>
+<span class="mouse">Drag to rotate  ·  Shift + drag to pan  ·  Scroll to zoom</span>
+<span class="touch">Drag to rotate  ·  Two fingers to pan or pinch to zoom</span>
+</footer>
+
+<script>
+"use strict";
+// Perspective covariance projection adapted from the MarineVerse renderer.
+/* The .splat texture stores 32-byte records: center, three standard deviations,
+   straight RGBA and a biased unit quaternion (real part first). */
+const vertex = `#version 300 es
+precision highp float;
+precision highp int;
+precision highp usampler2D;
+layout(location = 0) in uint id;
+uniform usampler2D cloud;
+uniform vec3 eye;
+uniform mat3 view;
+uniform vec2 resolution;
+uniform float focal;
+
+out vec2 local;
+flat out vec4 color;
+vec4 unpackUnorm4x8(uint x){return vec4(uvec4(x,x>>8u,x>>16u,x>>24u)&255u)/255.;}
+void main() {
+  ivec2 addr = ivec2((id & 1023u)*2u, id >> 10u);
+  uvec4 a = texelFetch(cloud, addr, 0);
+  vec3 p = view * (uintBitsToFloat(a.xyz) - eye);
+  gl_Position = vec4(2., 2., 2., 1.);
+  if(p.z <= .018) return;
+  uvec4 b = texelFetch(cloud,addr+ivec2(1,0),0);
+  vec3 s = uintBitsToFloat(uvec3(a.w, b.xy));
+  vec4 q = normalize(unpackUnorm4x8(b.w)*255.0-128.0);
+  float w=q.x, x=q.y, y=q.z, z=q.w;
+  mat3 R = mat3(
+    1.-2.*(y*y+z*z), 2.*(x*y+z*w), 2.*(x*z-y*w),
+    2.*(x*y-z*w), 1.-2.*(x*x+z*z), 2.*(y*z+x*w),
+    2.*(x*z+y*w), 2.*(y*z-x*w), 1.-2.*(x*x+y*y)
+  );
+  mat3 M = view * mat3(R[0]*s.x, R[1]*s.y, R[2]*s.z);
+  float k = focal / p.z;
+  vec3 j0 = vec3(1.,0.,-p.x/p.z)*M*k;
+  vec3 j1 = vec3(0.,1.,-p.y/p.z)*M*k;
+  // Project the 3D covariance through the perspective Jacobian.
+  float xx=dot(j0,j0), yy=dot(j1,j1), xy=dot(j0,j1);
+  float mid=.5*(xx+yy), delta=length(vec2(.5*(xx-yy),xy));
+  float major=mid+delta, minor=max(mid-delta,0.);
+  vec2 u = abs(xy) < 1e-7 ? (xx>=yy?vec2(1.,0.):vec2(0.,1.)) : normalize(vec2(major-yy,xy));
+  vec2 v = vec2(-u.y,u.x);
+  vec2 sigma = min(vec2(360.), sqrt(vec2(major,minor)+.29));
+  local = vec2((gl_VertexID & 1)==0 ? -2.85 : 2.85, (gl_VertexID & 2)==0 ? -2.85 : 2.85);
+  vec2 pixel = k*p.xy + u*sigma.x*local.x + v*sigma.y*local.y;
+  gl_Position = vec4(2.*pixel / resolution, 0., 1.);
+  color=unpackUnorm4x8(b.z);
+}`;
+const fragment = `#version 300 es
+precision highp float;
+in vec2 local;
+flat in vec4 color;
+out vec4 outColor;
+void main(){
+  float r2 = dot(local,local);
+  if(r2>8.12) discard;
+  float alpha=min(.998, color.a*exp(-.5*r2));
+  outColor = vec4(color.rgb*alpha,alpha);
+}`;
+
+const canvas=document.querySelector('#scene'), statusBox=document.querySelector('#status');
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const add=(a,b,s=1)=>a.map((x,i)=>x+b[i]*s);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+let yaw,elev,zoom,pivot,gl,drawFrame,queued=false;
+function frame(){
+  const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(elev),d=Math.sin(elev);
+  const right=[a,b,0],up=[-b*d,a*d,c],front=[-b*c,a*c,-d];
+  const eye=add(pivot,front,-43);
+  const scale=zoom*Math.min(canvas.clientHeight/18.45,canvas.clientWidth/11.25);
+  return {right,up,front,eye,scale};
+}
+function reset(){
+  yaw=139*Math.PI/180;elev=19*Math.PI/180;zoom=1;pivot=[0,0,-.95];refresh();
+}
+function rotate(dx,dy){
+  yaw-=dx*.007;elev=clamp(elev+dy*.007,-1.55,1.55);refresh();
+}
+function pan(dx,dy){
+  const {right,up,scale}=frame();
+  pivot=add(add(pivot,right,-dx/scale),up,dy/scale);refresh();
+}
+function magnify(factor,x=0,y=0){
+  const old=zoom;
+  zoom=clamp(zoom*factor,.47,28);
+  pan(x*(1-zoom/old),y*(1-zoom/old));
+}
+function refresh(){
+  if(queued||!drawFrame)return;
+  queued=true;
+  requestAnimationFrame(()=>{
+    queued=false;
+    const width=canvas.clientWidth,height=canvas.clientHeight;
+    if(!width||!height)return;
+    const dpr=Math.min(2.2,Math.max(devicePixelRatio,1.5),3750/Math.max(width,height));
+    const w=Math.round(width*dpr),h=Math.round(height*dpr);
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    try{
+      drawFrame(frame(),dpr);
+      if(gl.isContextLost() || gl.getError()!==gl.NO_ERROR)throw Error('WebGL draw failed');
+      statusBox.hidden=true;
+    }catch(e){fallback()}
+  });
+}
+function renderer(raw){
+  gl=canvas.getContext('webgl2',{alpha:true,depth:false,stencil:false,antialias:false,premultipliedAlpha:true});
+  if(!gl)throw Error('WebGL 2 unavailable');
+  const program=gl.createProgram();
+  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+    const shader=gl.createShader(type);
+    gl.shaderSource(shader,source);gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program,shader);gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const loc={};
+  for(const name of ['eye','view','resolution','focal'])loc[name]=gl.getUniformLocation(program,name);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE_MINUS_DST_ALPHA,gl.ONE);
+  gl.clearColor(0,0,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribIPointer(0,1,gl.UNSIGNED_INT,4,0);
+  gl.vertexAttribDivisor(0,1);
+  const n=raw.byteLength/32,rows=Math.ceil(n/1024),data=new Uint32Array(rows*1024*8);
+  data.set(new Uint32Array(raw));
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32UI,2048,rows,0,gl.RGBA_INTEGER,gl.UNSIGNED_INT,data);
+  if(gl.getError()!==gl.NO_ERROR)throw Error('The GPU could not store the scene. Try freeing graphics memory.');
+  const xyz=new Float32Array(raw),bins=new Uint32Array(1<<17);
+  const keys=new Uint32Array(n),order=new Uint32Array(n);
+  let lastYaw=null,lastElev=null;
+  // Stable front-to-back compositing, re-sorted only when the view rotates.
+  // All splat centers lie within 12 pitch units of the origin.
+  function sort([x,y,z]){
+    bins.fill(0);
+    for(let i=0,k=0;i<n;i++,k+=8){
+      const depth=x*xyz[k]+y*xyz[k+1]+z*xyz[k+2];
+      const key=clamp((depth+12)*5400|0,0,bins.length-1);
+      keys[i]=key;bins[key]++;
+    }
+    for(let i=0,p=0;i<bins.length;i++){
+      const count=bins[i];bins[i]=p;p+=count;
+    }
+    for(let i=0;i<n;i++)order[bins[keys[i]]++]=i;
+    gl.bufferData(gl.ARRAY_BUFFER,order,gl.DYNAMIC_DRAW);
+  }
+  return ({eye,right,up,front,scale},dpr)=>{
+    if(yaw!==lastYaw||elev!==lastElev){sort(front);lastYaw=yaw;lastElev=elev}
+    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform3fv(loc.eye,eye);
+    gl.uniformMatrix3fv(loc.view,false,[
+      right[0],up[0],front[0],right[1],up[1],front[1],right[2],up[2],front[2]]);
+    gl.uniform2f(loc.resolution,canvas.width,canvas.height);
+    gl.uniform1f(loc.focal,43*scale*dpr);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);
+  };
+}
+function point(e){
+  const r=canvas.getBoundingClientRect();
+  return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2];
+}
+const pointers=new Map();
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,point(e));
+});
+canvas.addEventListener('pointermove',e=>{
+  const a=pointers.get(e.pointerId);if(!a)return;
+  const b=point(e);pointers.set(e.pointerId,b);
+  const dx=b[0]-a[0],dy=b[1]-a[1];
+  if(pointers.size===2){
+    const c=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];
+    const distance=p=>Math.max(10,Math.hypot(p[0]-c[0],p[1]-c[1]));
+    magnify(distance(b)/distance(a),(a[0]+c[0])/2,(a[1]+c[1])/2);
+    pan(dx/2,dy/2);
+  }else if(pointers.size===1){
+    if(e.shiftKey||e.buttons&6)pan(dx,dy);else rotate(dx,dy);
+  }
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>pointers.delete(e.pointerId));
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?250:1);
+  magnify(Math.exp(clamp(-delta*.00165,-.5,.5)),...point(e));
+},{passive:false});
+document.querySelector('#plus').onclick=()=>magnify(1.4);
+document.querySelector('#minus').onclick=()=>magnify(1/1.4);
+document.querySelector('#reset').onclick=reset;
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const vector={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowDown:[0,15],ArrowUp:[0,-15]}[e.key];
+  if(vector)(e.shiftKey?pan:rotate)(...vector);
+  else if(e.key==='+'||e.key==='=')magnify(1.25);
+  else if(e.key==='-')magnify(.8);
+  else if(e.key.toLowerCase()==='r'||e.key==='Home')reset();
+  else return;
+  e.preventDefault();
+});
+function fallback(){
+  drawFrame=null;
+  statusBox.hidden=false;
+  statusBox.classList.add('fallback');
+  document.querySelector('main').classList.add('still');
+  document.body.classList.add('static');
+  document.querySelector('#loadingMsg').textContent='Static preview · Interactive 3DGS unavailable';
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
+canvas.addEventListener('webglcontextrestored',start);
+if(typeof ResizeObserver==='function')new ResizeObserver(refresh).observe(canvas);
+else window.addEventListener('resize',refresh);
+async function start(){
+  try{
+    if(!canvas.getContext('webgl2',{alpha:true,depth:false,stencil:false,antialias:false,premultipliedAlpha:true}))return fallback();
+    const response=await fetch('../gaussians.bin');
+    if(!response.ok)throw Error('Download failed');
+    const raw=await response.arrayBuffer();
+    if(raw.byteLength!==11692544)throw Error('Incomplete model');
+    drawFrame=renderer(raw);
+    statusBox.classList.remove('fallback');
+    document.querySelector('main').classList.remove('still');
+    document.body.classList.remove('static');
+    reset();
+  }catch(e){fallback()}
+}
+start();
+</script>
+</body>
+</html>

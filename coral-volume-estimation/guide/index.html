@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081e25">
+<title>Coral Volume Estimation · Fragment guide · MarineVerse</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#071a21;color:#f2fcfa;font:100%/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body,h1,h2,p,figure,dl,dd{margin:0}
+body{font-variant-numeric:tabular-nums}
+a{color:#80e8d3;text-underline-offset:3px}
+a:hover{color:white}
+a:focus{outline:3px solid #fbc579;outline-offset:3px}
+header{background:#0a2028;border-bottom:1px solid #29444b}
+.bar,main{width:94%;max-width:1020px;margin:auto}
+.bar,.brand,.tools,.jump,.tier,.stats,.rowid{display:flex;align-items:center}
+.bar,.tier{justify-content:space-between}
+.bar{padding:12px 0;flex-wrap:wrap;gap:10px}
+.brand{gap:7px;font-size:1.3rem;letter-spacing:-.045em;font-weight:800}
+.brand svg{width:32px;height:34px}
+.tools{gap:10px}
+.tools a,.jump a{display:inline-block;text-decoration:none;background:#13353e;border:1px solid #355860;border-radius:8px;color:#d2f6ef;padding:9px 14px;font-weight:650;font-size:.9rem}
+.tools a:hover,.jump a:hover{background:#1b4851}
+.tools a.csv{background:#76e5ce;border-color:#76e5ce;color:#062427}
+.tools a.csv:hover{background:#a2f4e1}
+.intro{display:grid;grid-template-columns:1fr 225px;column-gap:54px;padding-top:30px;align-items:center}
+.kicker{color:#76e5ce;letter-spacing:.11em;text-transform:uppercase;font-weight:700;font-size:.8rem}
+h1{font-size:2.1rem;letter-spacing:-.04em;line-height:1.12;margin:10px 0 14px}
+.intro p,.notes{color:#c4d6d9}
+.stats{gap:36px;margin:18px 0}
+dt{color:#bed3d7;font-size:.875rem}
+dd{font-size:1.56rem;font-weight:650;line-height:1.4}
+dd small{font-size:.875rem;color:#a2e5dc;font-weight:500}
+figure{grid-column:2;grid-row:1/3;align-self:center}
+figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #2e4951}
+.notes strong{color:#fff}
+.notes{grid-column:1}
+.notes p+p{margin-top:8px}
+.jump{margin:26px 0 12px;gap:7px;flex-wrap:wrap}
+.jump a{text-align:center;min-width:40px;padding:8px 12px}
+.jump strong{margin-right:8px}
+section{padding-top:14px;margin-bottom:28px}
+.tier{padding-bottom:12px}
+h2{font-size:1.25rem;letter-spacing:-.02em}
+.tier p,.tier a{font-size:.875rem}
+.tier p{color:#b3cbd0}
+.tier a{padding:6px 0 6px 8px}
+table{border-collapse:collapse;text-align:left;width:100%;background:#0c232c}
+tr{border-bottom:1px solid #263f46}
+th,td{padding:10px 14px;line-height:1.4}
+thead{background:#173740;color:#d2e7e9;font-size:.875rem}
+thead th{font-weight:600}
+tbody tr:hover{background:#12313a}
+.rowid{gap:12px;font-weight:650}
+.rowid img{display:block;border-radius:7px;max-width:100%}
+.rowid a{display:block}
+.ref{font-size:.8rem;font-weight:500}
+.value{font-weight:650;white-space:nowrap}
+.range{display:block;color:#b8ced4;font-size:.88rem;margin-top:4px;font-weight:400}
+.range span{display:inline-block}
+td:last-child{width:32%;font-size:.9rem;color:#bad5da}
+.flag{color:#ffce7e;display:block}
+.reason{display:block;font-size:.855rem;line-height:1.4;margin-top:2px}
+footer{padding:18px 0 50px;border-top:1px solid #29444b;color:#bed3d7}
+@media(max-width:760px){
+.intro{grid-template-columns:1fr 128px;column-gap:18px;padding-top:20px}
+h1{font-size:1.8rem}
+.stats{gap:22px}.stats dd{font-size:1.25rem}
+.notes{grid-column:1/3;margin-top:10px}
+figure{grid-row:1}
+th,td{padding:9px 10px}
+.jump{margin-top:20px}
+.jump a{flex:1;text-align:center;padding:8px 0;min-width:32px}
+}
+@media(max-width:570px){
+.brand{font-size:1.1rem}.brand svg{width:24px}
+.tools{gap:6px}.tools a{font-size:.85rem;padding:9px}
+.intro{grid-template-columns:1fr 92px;column-gap:10px}
+h1{font-size:1.6rem}
+.kicker{font-size:.77rem}
+.stats{grid-column:1/3;justify-content:space-between;margin:14px 0 3px;gap:6px}
+.stats dt{font-size:.8rem}
+.lead{display:contents}
+.intro .top{grid-column:1}
+.intro p{font-size:.96rem}
+.jump strong{flex-basis:100%}
+.jump{gap:5px}
+.tier p{font-size:.82rem}
+th,td{padding:9px 5px}
+thead,.value,.rowid{font-size:.875rem}
+.rowid{gap:7px}
+.rowid img{width:40px;height:40px}
+.range{font-size:.8rem}
+td:last-child{width:27%;font-size:.82rem}
+.reason{font-size:.8rem}
+}
+@media(max-width:380px){
+.tools a{padding:8px 6px}.brand{font-size:1rem;gap:3px}
+.jump a{min-width:28px}
+.rowid{flex-direction:column;align-items:flex-start;gap:4px}
+.ref{font-size:.77rem}.range{max-width:100px}
+.intro{grid-template-columns:1fr 82px}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="#76e5ce" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" aria-hidden="true"><path d="M24 42V28Q24 22 17 19Q12 16 12 10M24 29Q24 20 31 16Q36 13 36 6M24 35Q32 27 37 27Q43 26 43 18M24 38Q21 31 11 30Q5 29 5 22M18 33V26M19 20V6M31 16V10M37 27V21M12 30V24"/><circle cx="25" cy="4" r="2" fill="#76e5ce" stroke="none"/></svg>MarineVerse</div>
+<nav class="tools" aria-label="Guide actions"><a href="../">3D map</a><a class="csv" href="volumes.csv" download="TR113_volumes.csv">Save CSV</a></nav>
+</div></header>
+<main>
+<div class="intro">
+<div class="lead"><div class="top"><div class="kicker">TR113 · Fragment guide</div>
+<h1>Coral Volume Estimation</h1>
+<p>Browse the nursery by tier, starting at the top. Each tier has ten slots, counted from the tagged end.</p></div>
+<dl class="stats">
+<div><dt>Fragments</dt><dd>80</dd></div>
+<div><dt>Median volume</dt><dd>0.0350 <small>pitch³</small></dd></div>
+<div><dt>For review</dt><dd>20</dd></div></dl></div>
+<figure><a href="../preview.jpg"><img src="../preview.jpg" width="1584" height="2304" alt="Open the full image of tree TR113, with coral fragments suspended from eight angled crossbars"></a></figure>
+<div class="notes">
+<p><strong>One pitch</strong> is the distance between adjacent pin centers on the same side of a bar. The actual spacing is unknown. For cm³, multiply each estimate by the measured spacing in centimeters cubed.</p>
+<p><strong>All estimates are provisional.</strong> The range below each volume shows how the estimate changes with reconstruction settings. Hidden gaps may inflate the estimate. Open the <a href="../?lite=1">lightweight 3D map</a> to explore the shapes.</p></div></div>
+<nav class="jump" id="tiers" aria-label="Jump to a tier"><strong>Browse by tier</strong><a href="#tier-1" aria-label="Tier 1">1</a><a href="#tier-2" aria-label="Tier 2">2</a><a href="#tier-3" aria-label="Tier 3">3</a><a href="#tier-4" aria-label="Tier 4">4</a><a href="#tier-5" aria-label="Tier 5">5</a><a href="#tier-6" aria-label="Tier 6">6</a><a href="#tier-7" aria-label="Tier 7">7</a><a href="#tier-8" aria-label="Tier 8">8</a></nav>
+<section id="tier-1" aria-labelledby="heading-1">
+<div class="tier"><div><h2 id="heading-1">Tier 1</h2><p>TR113_Pfav_1 · B02809</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-1"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T01-01"><th scope="row"><div class="rowid"><a href="../photos/T01-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-01-0.jpg" alt="T01-01, frame 295"></a><div>T01-01<a class="ref" href="../photos/T01-01-1.jpg" aria-label="Second view of T01-01, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0207</span><span class="range"><span>0.0124</span> – <span>0.0311</span></span></td><td>Standard</td></tr>
+<tr id="T01-02"><th scope="row"><div class="rowid"><a href="../photos/T01-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-02-0.jpg" alt="T01-02, frame 295"></a><div>T01-02<a class="ref" href="../photos/T01-02-1.jpg" aria-label="Second view of T01-02, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0220</span><span class="range"><span>0.0127</span> – <span>0.0344</span></span></td><td>Standard</td></tr>
+<tr id="T01-03"><th scope="row"><div class="rowid"><a href="../photos/T01-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-03-0.jpg" alt="T01-03, frame 295"></a><div>T01-03<a class="ref" href="../photos/T01-03-1.jpg" aria-label="Second view of T01-03, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0476</span><span class="range"><span>0.0310</span> – <span>0.0673</span></span></td><td><strong class="flag">Review</strong><span class="reason">Limited angles</span></td></tr>
+<tr id="T01-04"><th scope="row"><div class="rowid"><a href="../photos/T01-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-04-0.jpg" alt="T01-04, frame 295"></a><div>T01-04<a class="ref" href="../photos/T01-04-1.jpg" aria-label="Second view of T01-04, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0479</span><span class="range"><span>0.0315</span> – <span>0.0673</span></span></td><td>Standard</td></tr>
+<tr id="T01-05"><th scope="row"><div class="rowid"><a href="../photos/T01-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-05-0.jpg" alt="T01-05, frame 295"></a><div>T01-05<a class="ref" href="../photos/T01-05-1.jpg" aria-label="Second view of T01-05, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0118</span><span class="range"><span>0.0062</span> – <span>0.0188</span></span></td><td><strong class="flag">Review</strong><span class="reason">Limited angles, outline mismatch</span></td></tr>
+<tr id="T01-06"><th scope="row"><div class="rowid"><a href="../photos/T01-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-06-0.jpg" alt="T01-06, frame 295"></a><div>T01-06<a class="ref" href="../photos/T01-06-1.jpg" aria-label="Second view of T01-06, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0681</span><span class="range"><span>0.0477</span> – <span>0.0918</span></span></td><td>Standard</td></tr>
+<tr id="T01-07"><th scope="row"><div class="rowid"><a href="../photos/T01-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-07-0.jpg" alt="T01-07, frame 295"></a><div>T01-07<a class="ref" href="../photos/T01-07-1.jpg" aria-label="Second view of T01-07, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0585</span><span class="range"><span>0.0376</span> – <span>0.0854</span></span></td><td><strong class="flag">Review</strong><span class="reason">Few views</span></td></tr>
+<tr id="T01-08"><th scope="row"><div class="rowid"><a href="../photos/T01-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-08-0.jpg" alt="T01-08, frame 295"></a><div>T01-08<a class="ref" href="../photos/T01-08-1.jpg" aria-label="Second view of T01-08, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0543</span><span class="range"><span>0.0325</span> – <span>0.0794</span></span></td><td>Standard</td></tr>
+<tr id="T01-09"><th scope="row"><div class="rowid"><a href="../photos/T01-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-09-0.jpg" alt="T01-09, frame 295"></a><div>T01-09<a class="ref" href="../photos/T01-09-1.jpg" aria-label="Second view of T01-09, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0273</span><span class="range"><span>0.0148</span> – <span>0.0440</span></span></td><td>Standard</td></tr>
+<tr id="T01-10"><th scope="row"><div class="rowid"><a href="../photos/T01-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T01-10-0.jpg" alt="T01-10, frame 295"></a><div>T01-10<a class="ref" href="../photos/T01-10-1.jpg" aria-label="Second view of T01-10, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0640</span><span class="range"><span>0.0408</span> – <span>0.0877</span></span></td><td>Standard</td></tr></tbody></table></section>
+<section id="tier-2" aria-labelledby="heading-2">
+<div class="tier"><div><h2 id="heading-2">Tier 2</h2><p>TR113_Amas_1 · B02805</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-2"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T02-01"><th scope="row"><div class="rowid"><a href="../photos/T02-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-01-0.jpg" alt="T02-01, frame 88"></a><div>T02-01<a class="ref" href="../photos/T02-01-1.jpg" aria-label="Second view of T02-01, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0225</span><span class="range"><span>0.0115</span> – <span>0.0372</span></span></td><td>Standard</td></tr>
+<tr id="T02-02"><th scope="row"><div class="rowid"><a href="../photos/T02-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-02-0.jpg" alt="T02-02, frame 88"></a><div>T02-02<a class="ref" href="../photos/T02-02-1.jpg" aria-label="Second view of T02-02, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0166</span><span class="range"><span>0.0078</span> – <span>0.0284</span></span></td><td>Standard</td></tr>
+<tr id="T02-03"><th scope="row"><div class="rowid"><a href="../photos/T02-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-03-0.jpg" alt="T02-03, frame 88"></a><div>T02-03<a class="ref" href="../photos/T02-03-1.jpg" aria-label="Second view of T02-03, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0495</span><span class="range"><span>0.0303</span> – <span>0.0708</span></span></td><td>Standard</td></tr>
+<tr id="T02-04"><th scope="row"><div class="rowid"><a href="../photos/T02-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-04-0.jpg" alt="T02-04, frame 88"></a><div>T02-04<a class="ref" href="../photos/T02-04-1.jpg" aria-label="Second view of T02-04, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0402</span><span class="range"><span>0.0210</span> – <span>0.0608</span></span></td><td><strong class="flag">Review</strong><span class="reason">Limited angles</span></td></tr>
+<tr id="T02-05"><th scope="row"><div class="rowid"><a href="../photos/T02-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-05-0.jpg" alt="T02-05, frame 88"></a><div>T02-05<a class="ref" href="../photos/T02-05-1.jpg" aria-label="Second view of T02-05, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0175</span><span class="range"><span>0.0093</span> – <span>0.0287</span></span></td><td><strong class="flag">Review</strong><span class="reason">Limited angles, few views</span></td></tr>
+<tr id="T02-06"><th scope="row"><div class="rowid"><a href="../photos/T02-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-06-0.jpg" alt="T02-06, frame 88"></a><div>T02-06<a class="ref" href="../photos/T02-06-1.jpg" aria-label="Second view of T02-06, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0168</span><span class="range"><span>0.0081</span> – <span>0.0303</span></span></td><td><strong class="flag">Review</strong><span class="reason">High sensitivity</span></td></tr>
+<tr id="T02-07"><th scope="row"><div class="rowid"><a href="../photos/T02-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-07-0.jpg" alt="T02-07, frame 88"></a><div>T02-07<a class="ref" href="../photos/T02-07-1.jpg" aria-label="Second view of T02-07, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0261</span><span class="range"><span>0.0155</span> – <span>0.0403</span></span></td><td><strong class="flag">Review</strong><span class="reason">Few views</span></td></tr>
+<tr id="T02-08"><th scope="row"><div class="rowid"><a href="../photos/T02-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-08-0.jpg" alt="T02-08, frame 88"></a><div>T02-08<a class="ref" href="../photos/T02-08-1.jpg" aria-label="Second view of T02-08, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0482</span><span class="range"><span>0.0292</span> – <span>0.0709</span></span></td><td>Standard</td></tr>
+<tr id="T02-09"><th scope="row"><div class="rowid"><a href="../photos/T02-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-09-0.jpg" alt="T02-09, frame 88"></a><div>T02-09<a class="ref" href="../photos/T02-09-1.jpg" aria-label="Second view of T02-09, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0262</span><span class="range"><span>0.0143</span> – <span>0.0411</span></span></td><td>Standard</td></tr>
+<tr id="T02-10"><th scope="row"><div class="rowid"><a href="../photos/T02-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T02-10-0.jpg" alt="T02-10, frame 88"></a><div>T02-10<a class="ref" href="../photos/T02-10-1.jpg" aria-label="Second view of T02-10, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0295</span><span class="range"><span>0.0152</span> – <span>0.0485</span></span></td><td>Standard</td></tr></tbody></table></section>
+<section id="tier-3" aria-labelledby="heading-3">
+<div class="tier"><div><h2 id="heading-3">Tier 3</h2><p>TR113_Pfav_2 · B02810</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-3"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T03-01"><th scope="row"><div class="rowid"><a href="../photos/T03-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-01-0.jpg" alt="T03-01, frame 295"></a><div>T03-01<a class="ref" href="../photos/T03-01-1.jpg" aria-label="Second view of T03-01, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0415</span><span class="range"><span>0.0237</span> – <span>0.0601</span></span></td><td>Standard</td></tr>
+<tr id="T03-02"><th scope="row"><div class="rowid"><a href="../photos/T03-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-02-0.jpg" alt="T03-02, frame 295"></a><div>T03-02<a class="ref" href="../photos/T03-02-1.jpg" aria-label="Second view of T03-02, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0273</span><span class="range"><span>0.0157</span> – <span>0.0420</span></span></td><td>Standard</td></tr>
+<tr id="T03-03"><th scope="row"><div class="rowid"><a href="../photos/T03-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-03-0.jpg" alt="T03-03, frame 295"></a><div>T03-03<a class="ref" href="../photos/T03-03-1.jpg" aria-label="Second view of T03-03, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0626</span><span class="range"><span>0.0383</span> – <span>0.0905</span></span></td><td>Standard</td></tr>
+<tr id="T03-04"><th scope="row"><div class="rowid"><a href="../photos/T03-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-04-0.jpg" alt="T03-04, frame 295"></a><div>T03-04<a class="ref" href="../photos/T03-04-1.jpg" aria-label="Second view of T03-04, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0486</span><span class="range"><span>0.0307</span> – <span>0.0705</span></span></td><td>Standard</td></tr>
+<tr id="T03-05"><th scope="row"><div class="rowid"><a href="../photos/T03-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-05-0.jpg" alt="T03-05, frame 295"></a><div>T03-05<a class="ref" href="../photos/T03-05-1.jpg" aria-label="Second view of T03-05, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0714</span><span class="range"><span>0.0483</span> – <span>0.0982</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr>
+<tr id="T03-06"><th scope="row"><div class="rowid"><a href="../photos/T03-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-06-0.jpg" alt="T03-06, frame 295"></a><div>T03-06<a class="ref" href="../photos/T03-06-1.jpg" aria-label="Second view of T03-06, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0380</span><span class="range"><span>0.0225</span> – <span>0.0581</span></span></td><td>Standard</td></tr>
+<tr id="T03-07"><th scope="row"><div class="rowid"><a href="../photos/T03-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-07-0.jpg" alt="T03-07, frame 295"></a><div>T03-07<a class="ref" href="../photos/T03-07-1.jpg" aria-label="Second view of T03-07, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0522</span><span class="range"><span>0.0322</span> – <span>0.0759</span></span></td><td>Standard</td></tr>
+<tr id="T03-08"><th scope="row"><div class="rowid"><a href="../photos/T03-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-08-0.jpg" alt="T03-08, frame 295"></a><div>T03-08<a class="ref" href="../photos/T03-08-1.jpg" aria-label="Second view of T03-08, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0529</span><span class="range"><span>0.0339</span> – <span>0.0742</span></span></td><td>Standard</td></tr>
+<tr id="T03-09"><th scope="row"><div class="rowid"><a href="../photos/T03-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-09-0.jpg" alt="T03-09, frame 295"></a><div>T03-09<a class="ref" href="../photos/T03-09-1.jpg" aria-label="Second view of T03-09, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0571</span><span class="range"><span>0.0380</span> – <span>0.0796</span></span></td><td>Standard</td></tr>
+<tr id="T03-10"><th scope="row"><div class="rowid"><a href="../photos/T03-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T03-10-0.jpg" alt="T03-10, frame 295"></a><div>T03-10<a class="ref" href="../photos/T03-10-1.jpg" aria-label="Second view of T03-10, frame 148">View 2</a></div></div></th>
+<td><span class="value">0.0642</span><span class="range"><span>0.0426</span> – <span>0.0879</span></span></td><td>Standard</td></tr></tbody></table></section>
+<section id="tier-4" aria-labelledby="heading-4">
+<div class="tier"><div><h2 id="heading-4">Tier 4</h2><p>TR113_Amas_2 · B02806</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-4"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T04-01"><th scope="row"><div class="rowid"><a href="../photos/T04-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-01-0.jpg" alt="T04-01, frame 88"></a><div>T04-01<a class="ref" href="../photos/T04-01-1.jpg" aria-label="Second view of T04-01, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0181</span><span class="range"><span>0.0089</span> – <span>0.0310</span></span></td><td>Standard</td></tr>
+<tr id="T04-02"><th scope="row"><div class="rowid"><a href="../photos/T04-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-02-0.jpg" alt="T04-02, frame 88"></a><div>T04-02<a class="ref" href="../photos/T04-02-1.jpg" aria-label="Second view of T04-02, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0297</span><span class="range"><span>0.0165</span> – <span>0.0463</span></span></td><td>Standard</td></tr>
+<tr id="T04-03"><th scope="row"><div class="rowid"><a href="../photos/T04-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-03-0.jpg" alt="T04-03, frame 88"></a><div>T04-03<a class="ref" href="../photos/T04-03-1.jpg" aria-label="Second view of T04-03, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0186</span><span class="range"><span>0.0094</span> – <span>0.0306</span></span></td><td>Standard</td></tr>
+<tr id="T04-04"><th scope="row"><div class="rowid"><a href="../photos/T04-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-04-0.jpg" alt="T04-04, frame 88"></a><div>T04-04<a class="ref" href="../photos/T04-04-1.jpg" aria-label="Second view of T04-04, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0238</span><span class="range"><span>0.0133</span> – <span>0.0375</span></span></td><td>Standard</td></tr>
+<tr id="T04-05"><th scope="row"><div class="rowid"><a href="../photos/T04-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-05-0.jpg" alt="T04-05, frame 88"></a><div>T04-05<a class="ref" href="../photos/T04-05-1.jpg" aria-label="Second view of T04-05, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0259</span><span class="range"><span>0.0145</span> – <span>0.0409</span></span></td><td><strong class="flag">Review</strong><span class="reason">Few views</span></td></tr>
+<tr id="T04-06"><th scope="row"><div class="rowid"><a href="../photos/T04-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-06-0.jpg" alt="T04-06, frame 88"></a><div>T04-06<a class="ref" href="../photos/T04-06-1.jpg" aria-label="Second view of T04-06, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0387</span><span class="range"><span>0.0247</span> – <span>0.0575</span></span></td><td>Standard</td></tr>
+<tr id="T04-07"><th scope="row"><div class="rowid"><a href="../photos/T04-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-07-0.jpg" alt="T04-07, frame 88"></a><div>T04-07<a class="ref" href="../photos/T04-07-1.jpg" aria-label="Second view of T04-07, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0921</span><span class="range"><span>0.0596</span> – <span>0.1296</span></span></td><td>Standard</td></tr>
+<tr id="T04-08"><th scope="row"><div class="rowid"><a href="../photos/T04-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-08-0.jpg" alt="T04-08, frame 88"></a><div>T04-08<a class="ref" href="../photos/T04-08-1.jpg" aria-label="Second view of T04-08, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0557</span><span class="range"><span>0.0352</span> – <span>0.0798</span></span></td><td>Standard</td></tr>
+<tr id="T04-09"><th scope="row"><div class="rowid"><a href="../photos/T04-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-09-0.jpg" alt="T04-09, frame 88"></a><div>T04-09<a class="ref" href="../photos/T04-09-1.jpg" aria-label="Second view of T04-09, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0233</span><span class="range"><span>0.0132</span> – <span>0.0363</span></span></td><td>Standard</td></tr>
+<tr id="T04-10"><th scope="row"><div class="rowid"><a href="../photos/T04-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T04-10-0.jpg" alt="T04-10, frame 88"></a><div>T04-10<a class="ref" href="../photos/T04-10-1.jpg" aria-label="Second view of T04-10, frame 224">View 2</a></div></div></th>
+<td><span class="value">0.0639</span><span class="range"><span>0.0399</span> – <span>0.0940</span></span></td><td>Standard</td></tr></tbody></table></section>
+<section id="tier-5" aria-labelledby="heading-5">
+<div class="tier"><div><h2 id="heading-5">Tier 5</h2><p>TR113_Pfav_1</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-5"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T05-01"><th scope="row"><div class="rowid"><a href="../photos/T05-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-01-0.jpg" alt="T05-01, frame 555"></a><div>T05-01<a class="ref" href="../photos/T05-01-1.jpg" aria-label="Second view of T05-01, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0355</span><span class="range"><span>0.0219</span> – <span>0.0513</span></span></td><td>Standard</td></tr>
+<tr id="T05-02"><th scope="row"><div class="rowid"><a href="../photos/T05-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-02-0.jpg" alt="T05-02, frame 555"></a><div>T05-02<a class="ref" href="../photos/T05-02-1.jpg" aria-label="Second view of T05-02, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0345</span><span class="range"><span>0.0192</span> – <span>0.0526</span></span></td><td>Standard</td></tr>
+<tr id="T05-03"><th scope="row"><div class="rowid"><a href="../photos/T05-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-03-0.jpg" alt="T05-03, frame 555"></a><div>T05-03<a class="ref" href="../photos/T05-03-1.jpg" aria-label="Second view of T05-03, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0503</span><span class="range"><span>0.0340</span> – <span>0.0694</span></span></td><td>Standard</td></tr>
+<tr id="T05-04"><th scope="row"><div class="rowid"><a href="../photos/T05-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-04-0.jpg" alt="T05-04, frame 555"></a><div>T05-04<a class="ref" href="../photos/T05-04-1.jpg" aria-label="Second view of T05-04, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0545</span><span class="range"><span>0.0310</span> – <span>0.0833</span></span></td><td>Standard</td></tr>
+<tr id="T05-05"><th scope="row"><div class="rowid"><a href="../photos/T05-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-05-0.jpg" alt="T05-05, frame 555"></a><div>T05-05<a class="ref" href="../photos/T05-05-1.jpg" aria-label="Second view of T05-05, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0326</span><span class="range"><span>0.0199</span> – <span>0.0487</span></span></td><td>Standard</td></tr>
+<tr id="T05-06"><th scope="row"><div class="rowid"><a href="../photos/T05-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-06-0.jpg" alt="T05-06, frame 555"></a><div>T05-06<a class="ref" href="../photos/T05-06-1.jpg" aria-label="Second view of T05-06, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0331</span><span class="range"><span>0.0183</span> – <span>0.0518</span></span></td><td>Standard</td></tr>
+<tr id="T05-07"><th scope="row"><div class="rowid"><a href="../photos/T05-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-07-0.jpg" alt="T05-07, frame 555"></a><div>T05-07<a class="ref" href="../photos/T05-07-1.jpg" aria-label="Second view of T05-07, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0200</span><span class="range"><span>0.0105</span> – <span>0.0317</span></span></td><td>Standard</td></tr>
+<tr id="T05-08"><th scope="row"><div class="rowid"><a href="../photos/T05-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-08-0.jpg" alt="T05-08, frame 555"></a><div>T05-08<a class="ref" href="../photos/T05-08-1.jpg" aria-label="Second view of T05-08, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0184</span><span class="range"><span>0.0091</span> – <span>0.0302</span></span></td><td>Standard</td></tr>
+<tr id="T05-09"><th scope="row"><div class="rowid"><a href="../photos/T05-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-09-0.jpg" alt="T05-09, frame 555"></a><div>T05-09<a class="ref" href="../photos/T05-09-1.jpg" aria-label="Second view of T05-09, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0383</span><span class="range"><span>0.0214</span> – <span>0.0575</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr>
+<tr id="T05-10"><th scope="row"><div class="rowid"><a href="../photos/T05-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T05-10-0.jpg" alt="T05-10, frame 555"></a><div>T05-10<a class="ref" href="../photos/T05-10-1.jpg" aria-label="Second view of T05-10, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0412</span><span class="range"><span>0.0223</span> – <span>0.0616</span></span></td><td>Standard</td></tr></tbody></table></section>
+<section id="tier-6" aria-labelledby="heading-6">
+<div class="tier"><div><h2 id="heading-6">Tier 6</h2><p>TR113_Amas_1</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-6"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T06-01"><th scope="row"><div class="rowid"><a href="../photos/T06-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-01-0.jpg" alt="T06-01, frame 374"></a><div>T06-01<a class="ref" href="../photos/T06-01-1.jpg" aria-label="Second view of T06-01, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0259</span><span class="range"><span>0.0147</span> – <span>0.0408</span></span></td><td>Standard</td></tr>
+<tr id="T06-02"><th scope="row"><div class="rowid"><a href="../photos/T06-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-02-0.jpg" alt="T06-02, frame 374"></a><div>T06-02<a class="ref" href="../photos/T06-02-1.jpg" aria-label="Second view of T06-02, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0080</span><span class="range"><span>0.0034</span> – <span>0.0145</span></span></td><td><strong class="flag">Review</strong><span class="reason">High sensitivity</span></td></tr>
+<tr id="T06-03"><th scope="row"><div class="rowid"><a href="../photos/T06-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-03-0.jpg" alt="T06-03, frame 374"></a><div>T06-03<a class="ref" href="../photos/T06-03-1.jpg" aria-label="Second view of T06-03, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0466</span><span class="range"><span>0.0287</span> – <span>0.0661</span></span></td><td>Standard</td></tr>
+<tr id="T06-04"><th scope="row"><div class="rowid"><a href="../photos/T06-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-04-0.jpg" alt="T06-04, frame 374"></a><div>T06-04<a class="ref" href="../photos/T06-04-1.jpg" aria-label="Second view of T06-04, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0215</span><span class="range"><span>0.0103</span> – <span>0.0380</span></span></td><td><strong class="flag">Review</strong><span class="reason">Limited angles, outline mismatch, high sensitivity</span></td></tr>
+<tr id="T06-05"><th scope="row"><div class="rowid"><a href="../photos/T06-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-05-0.jpg" alt="T06-05, frame 374"></a><div>T06-05<a class="ref" href="../photos/T06-05-1.jpg" aria-label="Second view of T06-05, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0306</span><span class="range"><span>0.0180</span> – <span>0.0472</span></span></td><td>Standard</td></tr>
+<tr id="T06-06"><th scope="row"><div class="rowid"><a href="../photos/T06-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-06-0.jpg" alt="T06-06, frame 374"></a><div>T06-06<a class="ref" href="../photos/T06-06-1.jpg" aria-label="Second view of T06-06, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0222</span><span class="range"><span>0.0124</span> – <span>0.0353</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr>
+<tr id="T06-07"><th scope="row"><div class="rowid"><a href="../photos/T06-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-07-0.jpg" alt="T06-07, frame 374"></a><div>T06-07<a class="ref" href="../photos/T06-07-1.jpg" aria-label="Second view of T06-07, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0107</span><span class="range"><span>0.0040</span> – <span>0.0207</span></span></td><td><strong class="flag">Review</strong><span class="reason">High sensitivity</span></td></tr>
+<tr id="T06-08"><th scope="row"><div class="rowid"><a href="../photos/T06-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-08-0.jpg" alt="T06-08, frame 374"></a><div>T06-08<a class="ref" href="../photos/T06-08-1.jpg" aria-label="Second view of T06-08, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0206</span><span class="range"><span>0.0099</span> – <span>0.0341</span></span></td><td>Standard</td></tr>
+<tr id="T06-09"><th scope="row"><div class="rowid"><a href="../photos/T06-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-09-0.jpg" alt="T06-09, frame 374"></a><div>T06-09<a class="ref" href="../photos/T06-09-1.jpg" aria-label="Second view of T06-09, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0144</span><span class="range"><span>0.0071</span> – <span>0.0247</span></span></td><td>Standard</td></tr>
+<tr id="T06-10"><th scope="row"><div class="rowid"><a href="../photos/T06-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T06-10-0.jpg" alt="T06-10, frame 374"></a><div>T06-10<a class="ref" href="../photos/T06-10-1.jpg" aria-label="Second view of T06-10, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0222</span><span class="range"><span>0.0113</span> – <span>0.0368</span></span></td><td>Standard</td></tr></tbody></table></section>
+<section id="tier-7" aria-labelledby="heading-7">
+<div class="tier"><div><h2 id="heading-7">Tier 7</h2><p>TR113_Pfav_2</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-7"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T07-01"><th scope="row"><div class="rowid"><a href="../photos/T07-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-01-0.jpg" alt="T07-01, frame 555"></a><div>T07-01<a class="ref" href="../photos/T07-01-1.jpg" aria-label="Second view of T07-01, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0428</span><span class="range"><span>0.0274</span> – <span>0.0609</span></span></td><td>Standard</td></tr>
+<tr id="T07-02"><th scope="row"><div class="rowid"><a href="../photos/T07-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-02-0.jpg" alt="T07-02, frame 555"></a><div>T07-02<a class="ref" href="../photos/T07-02-1.jpg" aria-label="Second view of T07-02, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0521</span><span class="range"><span>0.0310</span> – <span>0.0759</span></span></td><td>Standard</td></tr>
+<tr id="T07-03"><th scope="row"><div class="rowid"><a href="../photos/T07-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-03-0.jpg" alt="T07-03, frame 555"></a><div>T07-03<a class="ref" href="../photos/T07-03-1.jpg" aria-label="Second view of T07-03, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0505</span><span class="range"><span>0.0346</span> – <span>0.0697</span></span></td><td>Standard</td></tr>
+<tr id="T07-04"><th scope="row"><div class="rowid"><a href="../photos/T07-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-04-0.jpg" alt="T07-04, frame 555"></a><div>T07-04<a class="ref" href="../photos/T07-04-1.jpg" aria-label="Second view of T07-04, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0275</span><span class="range"><span>0.0134</span> – <span>0.0452</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr>
+<tr id="T07-05"><th scope="row"><div class="rowid"><a href="../photos/T07-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-05-0.jpg" alt="T07-05, frame 555"></a><div>T07-05<a class="ref" href="../photos/T07-05-1.jpg" aria-label="Second view of T07-05, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0389</span><span class="range"><span>0.0250</span> – <span>0.0557</span></span></td><td>Standard</td></tr>
+<tr id="T07-06"><th scope="row"><div class="rowid"><a href="../photos/T07-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-06-0.jpg" alt="T07-06, frame 555"></a><div>T07-06<a class="ref" href="../photos/T07-06-1.jpg" aria-label="Second view of T07-06, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0276</span><span class="range"><span>0.0109</span> – <span>0.0469</span></span></td><td><strong class="flag">Review</strong><span class="reason">High sensitivity, few views</span></td></tr>
+<tr id="T07-07"><th scope="row"><div class="rowid"><a href="../photos/T07-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-07-0.jpg" alt="T07-07, frame 555"></a><div>T07-07<a class="ref" href="../photos/T07-07-1.jpg" aria-label="Second view of T07-07, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0253</span><span class="range"><span>0.0137</span> – <span>0.0410</span></span></td><td>Standard</td></tr>
+<tr id="T07-08"><th scope="row"><div class="rowid"><a href="../photos/T07-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-08-0.jpg" alt="T07-08, frame 555"></a><div>T07-08<a class="ref" href="../photos/T07-08-1.jpg" aria-label="Second view of T07-08, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0283</span><span class="range"><span>0.0160</span> – <span>0.0441</span></span></td><td>Standard</td></tr>
+<tr id="T07-09"><th scope="row"><div class="rowid"><a href="../photos/T07-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-09-0.jpg" alt="T07-09, frame 555"></a><div>T07-09<a class="ref" href="../photos/T07-09-1.jpg" aria-label="Second view of T07-09, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0461</span><span class="range"><span>0.0274</span> – <span>0.0683</span></span></td><td>Standard</td></tr>
+<tr id="T07-10"><th scope="row"><div class="rowid"><a href="../photos/T07-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T07-10-0.jpg" alt="T07-10, frame 555"></a><div>T07-10<a class="ref" href="../photos/T07-10-1.jpg" aria-label="Second view of T07-10, frame 438">View 2</a></div></div></th>
+<td><span class="value">0.0694</span><span class="range"><span>0.0469</span> – <span>0.0954</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr></tbody></table></section>
+<section id="tier-8" aria-labelledby="heading-8">
+<div class="tier"><div><h2 id="heading-8">Tier 8</h2><p>TR113_Amas_2</p></div><a href="#tiers">All tiers</a></div>
+<table aria-labelledby="heading-8"><thead><tr><th scope="col">Fragment</th><th scope="col">Volume (pitch³)<span class="range">Low – high</span></th><th scope="col">Quality</th></tr></thead><tbody>
+<tr id="T08-01"><th scope="row"><div class="rowid"><a href="../photos/T08-01-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-01-0.jpg" alt="T08-01, frame 374"></a><div>T08-01<a class="ref" href="../photos/T08-01-1.jpg" aria-label="Second view of T08-01, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0431</span><span class="range"><span>0.0225</span> – <span>0.0658</span></span></td><td>Standard</td></tr>
+<tr id="T08-02"><th scope="row"><div class="rowid"><a href="../photos/T08-02-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-02-0.jpg" alt="T08-02, frame 374"></a><div>T08-02<a class="ref" href="../photos/T08-02-1.jpg" aria-label="Second view of T08-02, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0124</span><span class="range"><span>0.0065</span> – <span>0.0201</span></span></td><td>Standard</td></tr>
+<tr id="T08-03"><th scope="row"><div class="rowid"><a href="../photos/T08-03-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-03-0.jpg" alt="T08-03, frame 374"></a><div>T08-03<a class="ref" href="../photos/T08-03-1.jpg" aria-label="Second view of T08-03, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0267</span><span class="range"><span>0.0146</span> – <span>0.0433</span></span></td><td>Standard</td></tr>
+<tr id="T08-04"><th scope="row"><div class="rowid"><a href="../photos/T08-04-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-04-0.jpg" alt="T08-04, frame 374"></a><div>T08-04<a class="ref" href="../photos/T08-04-1.jpg" aria-label="Second view of T08-04, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0594</span><span class="range"><span>0.0387</span> – <span>0.0853</span></span></td><td>Standard</td></tr>
+<tr id="T08-05"><th scope="row"><div class="rowid"><a href="../photos/T08-05-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-05-0.jpg" alt="T08-05, frame 374"></a><div>T08-05<a class="ref" href="../photos/T08-05-1.jpg" aria-label="Second view of T08-05, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0161</span><span class="range"><span>0.0061</span> – <span>0.0306</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch, high sensitivity, few views</span></td></tr>
+<tr id="T08-06"><th scope="row"><div class="rowid"><a href="../photos/T08-06-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-06-0.jpg" alt="T08-06, frame 374"></a><div>T08-06<a class="ref" href="../photos/T08-06-1.jpg" aria-label="Second view of T08-06, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0390</span><span class="range"><span>0.0220</span> – <span>0.0578</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr>
+<tr id="T08-07"><th scope="row"><div class="rowid"><a href="../photos/T08-07-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-07-0.jpg" alt="T08-07, frame 374"></a><div>T08-07<a class="ref" href="../photos/T08-07-1.jpg" aria-label="Second view of T08-07, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0394</span><span class="range"><span>0.0244</span> – <span>0.0589</span></span></td><td><strong class="flag">Review</strong><span class="reason">Outline mismatch</span></td></tr>
+<tr id="T08-08"><th scope="row"><div class="rowid"><a href="../photos/T08-08-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-08-0.jpg" alt="T08-08, frame 374"></a><div>T08-08<a class="ref" href="../photos/T08-08-1.jpg" aria-label="Second view of T08-08, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0355</span><span class="range"><span>0.0226</span> – <span>0.0519</span></span></td><td>Standard</td></tr>
+<tr id="T08-09"><th scope="row"><div class="rowid"><a href="../photos/T08-09-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-09-0.jpg" alt="T08-09, frame 374"></a><div>T08-09<a class="ref" href="../photos/T08-09-1.jpg" aria-label="Second view of T08-09, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0595</span><span class="range"><span>0.0363</span> – <span>0.0846</span></span></td><td>Standard</td></tr>
+<tr id="T08-10"><th scope="row"><div class="rowid"><a href="../photos/T08-10-0.jpg"><img loading="lazy" width="56" height="56" src="../photos/T08-10-0.jpg" alt="T08-10, frame 374"></a><div>T08-10<a class="ref" href="../photos/T08-10-1.jpg" aria-label="Second view of T08-10, frame 497">View 2</a></div></div></th>
+<td><span class="value">0.0234</span><span class="range"><span>0.0134</span> – <span>0.0364</span></span></td><td>Standard</td></tr></tbody></table></section><footer>Rod codes reflect the photographed labels. The measurements describe the outer shape of each fragment. <a href="#top">Back to top</a></footer></main></body></html>
